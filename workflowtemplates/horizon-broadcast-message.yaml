@@ -1,0 +1,115 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: horizon-broadcast-message
+  labels:
+    app.kubernetes.io/name: horizon-workflows
+    app.kubernetes.io/component: workflow-template
+    app.kubernetes.io/part-of: horizon
+    app.kubernetes.io/managed-by: horizon-git-sync
+    horizon.vmware/task: broadcast_message
+  annotations:
+    workflows.argoproj.io/title: broadcast_message
+    workflows.argoproj.io/description: Send a message to everyone (or everyone in a pool) - e.g. maintenance notice
+    horizon.vmware/source-script: horizon_tasks/scripts/broadcast_message.py
+spec:
+  entrypoint: main
+  serviceAccountName: argo-workflow
+  ttlStrategy:
+    secondsAfterCompletion: 3600
+  arguments:
+    parameters:
+    - name: message
+      description: Required str
+    - name: pool_name
+      description: 'Optional Optional[str] (default: None)'
+      default: ''
+    - name: message_type
+      description: 'Optional str (default: ''WARNING'')'
+      default: WARNING
+    - name: dry_run
+      description: 'Optional bool (default: True)'
+      default: 'true'
+      enum:
+      - 'true'
+      - 'false'
+  volumes:
+  - name: work
+    emptyDir: {}
+  templates:
+  - name: main
+    initContainers:
+    - name: fetch-horizon-workflows
+      image: docker.io/alpine/git:2.45.2
+      imagePullPolicy: IfNotPresent
+      command:
+      - sh
+      - -c
+      args:
+      - 'set -eu
+
+        git clone --depth 1 --branch main https://github.com/mehrabix/argo-horizon-workflows.git /work/repo
+
+        '
+      volumeMounts:
+      - name: work
+        mountPath: /work
+    container:
+      name: main
+      image: docker.io/library/python:3.12-slim
+      imagePullPolicy: IfNotPresent
+      command:
+      - sh
+      - -c
+      args:
+      - 'set -euo pipefail
+
+        python -m pip install --quiet --disable-pip-version-check requests
+
+        exec python /work/repo/runner/run_task.py --task ''broadcast_message''
+
+        '
+      env:
+      - name: HORIZON_TASK
+        value: broadcast_message
+      - name: HORIZON_PARAM_MESSAGE
+        value: '{{workflow.parameters.message}}'
+      - name: HORIZON_PARAM_POOL_NAME
+        value: '{{workflow.parameters.pool_name}}'
+      - name: HORIZON_PARAM_MESSAGE_TYPE
+        value: '{{workflow.parameters.message_type}}'
+      - name: HORIZON_PARAM_DRY_RUN
+        value: '{{workflow.parameters.dry_run}}'
+      - name: HORIZON_URL
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: url
+            optional: true
+      - name: HORIZON_USERNAME
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: username
+            optional: true
+      - name: HORIZON_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: password
+            optional: true
+      - name: HORIZON_DOMAIN
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: domain
+            optional: true
+      - name: HORIZON_VERIFY_SSL
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: verify_ssl
+            optional: true
+      volumeMounts:
+      - name: work
+        mountPath: /work

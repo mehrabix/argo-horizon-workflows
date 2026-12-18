@@ -1,0 +1,121 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: horizon-delete-machines
+  labels:
+    app.kubernetes.io/name: horizon-workflows
+    app.kubernetes.io/component: workflow-template
+    app.kubernetes.io/part-of: horizon
+    app.kubernetes.io/managed-by: horizon-git-sync
+    horizon.vmware/task: delete_machines
+  annotations:
+    workflows.argoproj.io/title: delete_machines
+    workflows.argoproj.io/description: Delete machines from a pool (optionally from disk)
+    horizon.vmware/source-script: horizon_tasks/scripts/delete_machines.py
+spec:
+  entrypoint: main
+  serviceAccountName: argo-workflow
+  ttlStrategy:
+    secondsAfterCompletion: 3600
+  arguments:
+    parameters:
+    - name: machine_names
+      description: Required list[str]
+    - name: delete_from_disk
+      description: 'Optional bool (default: True)'
+      default: 'true'
+      enum:
+      - 'true'
+      - 'false'
+    - name: force_logoff
+      description: 'Optional bool (default: False)'
+      default: 'false'
+      enum:
+      - 'true'
+      - 'false'
+    - name: dry_run
+      description: 'Optional bool (default: True)'
+      default: 'true'
+      enum:
+      - 'true'
+      - 'false'
+  volumes:
+  - name: work
+    emptyDir: {}
+  templates:
+  - name: main
+    initContainers:
+    - name: fetch-horizon-workflows
+      image: docker.io/alpine/git:2.45.2
+      imagePullPolicy: IfNotPresent
+      command:
+      - sh
+      - -c
+      args:
+      - 'set -eu
+
+        git clone --depth 1 --branch main https://github.com/mehrabix/argo-horizon-workflows.git /work/repo
+
+        '
+      volumeMounts:
+      - name: work
+        mountPath: /work
+    container:
+      name: main
+      image: docker.io/library/python:3.12-slim
+      imagePullPolicy: IfNotPresent
+      command:
+      - sh
+      - -c
+      args:
+      - 'set -euo pipefail
+
+        python -m pip install --quiet --disable-pip-version-check requests
+
+        exec python /work/repo/runner/run_task.py --task ''delete_machines''
+
+        '
+      env:
+      - name: HORIZON_TASK
+        value: delete_machines
+      - name: HORIZON_PARAM_MACHINE_NAMES
+        value: '{{workflow.parameters.machine_names}}'
+      - name: HORIZON_PARAM_DELETE_FROM_DISK
+        value: '{{workflow.parameters.delete_from_disk}}'
+      - name: HORIZON_PARAM_FORCE_LOGOFF
+        value: '{{workflow.parameters.force_logoff}}'
+      - name: HORIZON_PARAM_DRY_RUN
+        value: '{{workflow.parameters.dry_run}}'
+      - name: HORIZON_URL
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: url
+            optional: true
+      - name: HORIZON_USERNAME
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: username
+            optional: true
+      - name: HORIZON_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: password
+            optional: true
+      - name: HORIZON_DOMAIN
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: domain
+            optional: true
+      - name: HORIZON_VERIFY_SSL
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: verify_ssl
+            optional: true
+      volumeMounts:
+      - name: work
+        mountPath: /work

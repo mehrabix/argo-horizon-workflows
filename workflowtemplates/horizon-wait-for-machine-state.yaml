@@ -1,0 +1,112 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: horizon-wait-for-machine-state
+  labels:
+    app.kubernetes.io/name: horizon-workflows
+    app.kubernetes.io/component: workflow-template
+    app.kubernetes.io/part-of: horizon
+    app.kubernetes.io/managed-by: horizon-git-sync
+    horizon.vmware/task: wait_for_machine_state
+  annotations:
+    workflows.argoproj.io/title: wait_for_machine_state
+    workflows.argoproj.io/description: Poll a machine until it reaches a state (for use inside flows)
+    horizon.vmware/source-script: horizon_tasks/scripts/wait_for_machine_state.py
+spec:
+  entrypoint: main
+  serviceAccountName: argo-workflow
+  ttlStrategy:
+    secondsAfterCompletion: 3600
+  arguments:
+    parameters:
+    - name: machine_name
+      description: Required str
+    - name: wanted_state
+      description: 'Optional str (default: ''AVAILABLE'')'
+      default: AVAILABLE
+    - name: timeout_seconds
+      description: 'Optional int (default: 900)'
+      default: '900'
+    - name: poll_seconds
+      description: 'Optional int (default: 15)'
+      default: '15'
+  volumes:
+  - name: work
+    emptyDir: {}
+  templates:
+  - name: main
+    initContainers:
+    - name: fetch-horizon-workflows
+      image: docker.io/alpine/git:2.45.2
+      imagePullPolicy: IfNotPresent
+      command:
+      - sh
+      - -c
+      args:
+      - 'set -eu
+
+        git clone --depth 1 --branch main https://github.com/mehrabix/argo-horizon-workflows.git /work/repo
+
+        '
+      volumeMounts:
+      - name: work
+        mountPath: /work
+    container:
+      name: main
+      image: docker.io/library/python:3.12-slim
+      imagePullPolicy: IfNotPresent
+      command:
+      - sh
+      - -c
+      args:
+      - 'set -euo pipefail
+
+        python -m pip install --quiet --disable-pip-version-check requests
+
+        exec python /work/repo/runner/run_task.py --task ''wait_for_machine_state''
+
+        '
+      env:
+      - name: HORIZON_TASK
+        value: wait_for_machine_state
+      - name: HORIZON_PARAM_MACHINE_NAME
+        value: '{{workflow.parameters.machine_name}}'
+      - name: HORIZON_PARAM_WANTED_STATE
+        value: '{{workflow.parameters.wanted_state}}'
+      - name: HORIZON_PARAM_TIMEOUT_SECONDS
+        value: '{{workflow.parameters.timeout_seconds}}'
+      - name: HORIZON_PARAM_POLL_SECONDS
+        value: '{{workflow.parameters.poll_seconds}}'
+      - name: HORIZON_URL
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: url
+            optional: true
+      - name: HORIZON_USERNAME
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: username
+            optional: true
+      - name: HORIZON_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: password
+            optional: true
+      - name: HORIZON_DOMAIN
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: domain
+            optional: true
+      - name: HORIZON_VERIFY_SSL
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: verify_ssl
+            optional: true
+      volumeMounts:
+      - name: work
+        mountPath: /work

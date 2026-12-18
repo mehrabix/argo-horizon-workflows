@@ -1,0 +1,2587 @@
+{
+  "tasks": {
+    "add_app_pool_entitlement": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "app_pool_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "list[str]",
+          "default": null,
+          "name": "users",
+          "required": true,
+          "type": "array"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-add-app-pool-entitlement"
+    },
+    "add_pool_entitlement": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pool_name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "list[str]",
+          "default": null,
+          "name": "users",
+          "required": true,
+          "type": "array"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-add-pool-entitlement"
+    },
+    "assign_user_to_machine": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "machine_name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "user",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-assign-user-to-machine"
+    },
+    "broadcast_message": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "message",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "pool_name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "str",
+          "default": "WARNING",
+          "name": "message_type",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "dry_run",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-broadcast-message"
+    },
+    "bulk_entitle_from_text": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pool_name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "users_text",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-bulk-entitle-from-text"
+    },
+    "cancel_scheduled_push_image": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pool_name",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-cancel-scheduled-push-image"
+    },
+    "client_version_report": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-client-version-report"
+    },
+    "concurrent_session_count": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-concurrent-session-count"
+    },
+    "daily_summary_report": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-daily-summary-report"
+    },
+    "datastore_capacity_alert": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "vcenter_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "host_or_cluster_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "float",
+          "default": 15,
+          "name": "min_free_percent",
+          "required": false,
+          "type": "number"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-datastore-capacity-alert"
+    },
+    "delete_application_pool": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "app_pool_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "dry_run",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-delete-application-pool"
+    },
+    "delete_desktop_pool": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pool_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "dry_run",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-delete-desktop-pool"
+    },
+    "delete_farm": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "farm_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "dry_run",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-delete-farm"
+    },
+    "delete_machines": {
+      "args": [
+        {
+          "annotation": "list[str]",
+          "default": null,
+          "name": "machine_names",
+          "required": true,
+          "type": "array"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "delete_from_disk",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "annotation": "bool",
+          "default": false,
+          "name": "force_logoff",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "dry_run",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-delete-machines"
+    },
+    "disable_application_pool": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "app_pool_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-disable-application-pool"
+    },
+    "disable_desktop_pool": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pool_name",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-disable-desktop-pool"
+    },
+    "disable_farm": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "farm_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-disable-farm"
+    },
+    "disable_rds_server": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "rds_server_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-disable-rds-server"
+    },
+    "disabled_pools_report": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-disabled-pools-report"
+    },
+    "disconnect_sessions": {
+      "args": [
+        {
+          "annotation": "list[str]",
+          "default": null,
+          "name": "session_ids",
+          "required": true,
+          "type": "array"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-disconnect-sessions"
+    },
+    "disconnect_user": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "user",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-disconnect-user"
+    },
+    "empty_pools_report": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-empty-pools-report"
+    },
+    "enable_application_pool": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "app_pool_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-enable-application-pool"
+    },
+    "enable_desktop_pool": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pool_name",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-enable-desktop-pool"
+    },
+    "enable_farm": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "farm_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-enable-farm"
+    },
+    "enable_rds_server": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "rds_server_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-enable-rds-server"
+    },
+    "export_inventory_csv": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": "machines",
+          "name": "kind",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-export-inventory-csv"
+    },
+    "export_pool_configs": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-export-pool-configs"
+    },
+    "failed_logins_report": {
+      "args": [
+        {
+          "annotation": "float",
+          "default": 24,
+          "name": "hours",
+          "required": false,
+          "type": "number"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-failed-logins-report"
+    },
+    "farm_summary": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-farm-summary"
+    },
+    "find_machine_by_name": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "name_contains",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-find-machine-by-name"
+    },
+    "find_machines_by_user": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "user",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-find-machines-by-user"
+    },
+    "find_pool_id_by_name": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pool_name",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-find-pool-id-by-name"
+    },
+    "find_user_sessions": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "user",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-find-user-sessions"
+    },
+    "get_app_pool_entitlements": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "app_pool_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-get-app-pool-entitlements"
+    },
+    "get_application_pool": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "app_pool_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-get-application-pool"
+    },
+    "get_cloud_pod_federation": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-get-cloud-pod-federation"
+    },
+    "get_desktop_pool": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pool_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-get-desktop-pool"
+    },
+    "get_environment_properties": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-get-environment-properties"
+    },
+    "get_farm": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "farm_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-get-farm"
+    },
+    "get_general_settings": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-get-general-settings"
+    },
+    "get_license_info": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-get-license-info"
+    },
+    "get_machine": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "machine_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-get-machine"
+    },
+    "get_pool_entitlements": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pool_name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "resolve_names",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-get-pool-entitlements"
+    },
+    "get_pool_utilization": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-get-pool-utilization"
+    },
+    "get_rds_server": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "rds_server_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-get-rds-server"
+    },
+    "get_session": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "session_id",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-get-session"
+    },
+    "get_user_entitlements": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "user",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-get-user-entitlements"
+    },
+    "health_report": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-health-report"
+    },
+    "helpdesk_reset_user_desktop": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "user",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "str",
+          "default": "restart",
+          "name": "action",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "dry_run",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-helpdesk-reset-user-desktop"
+    },
+    "inventory_snapshot": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-inventory-snapshot"
+    },
+    "list_ad_domains_config": {
+      "args": [
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-ad-domains-config"
+    },
+    "list_ad_domains_status": {
+      "args": [
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-ad-domains-status"
+    },
+    "list_api_endpoints": {
+      "args": [
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "contains",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-api-endpoints"
+    },
+    "list_application_icons": {
+      "args": [
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-application-icons"
+    },
+    "list_application_pools": {
+      "args": [
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "name_contains",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "farm_id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-application-pools"
+    },
+    "list_application_sessions": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-list-application-sessions"
+    },
+    "list_base_snapshots": {
+      "args": [
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "vcenter_id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "base_vm_id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-base-snapshots"
+    },
+    "list_base_vms": {
+      "args": [
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "vcenter_id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "name_contains",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-base-vms"
+    },
+    "list_connection_servers": {
+      "args": [
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-connection-servers"
+    },
+    "list_datastores": {
+      "args": [
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "vcenter_id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "host_or_cluster_id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-datastores"
+    },
+    "list_desktop_pools": {
+      "args": [
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "name_contains",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "pool_type",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "source",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[bool]",
+          "default": null,
+          "name": "enabled",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-desktop-pools"
+    },
+    "list_disconnected_sessions": {
+      "args": [
+        {
+          "annotation": "float",
+          "default": 0,
+          "name": "min_hours",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "annotation": "bool",
+          "default": false,
+          "name": "resolve_names",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-disconnected-sessions"
+    },
+    "list_event_database": {
+      "args": [
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-event-database"
+    },
+    "list_events": {
+      "args": [
+        {
+          "annotation": "float",
+          "default": 24,
+          "name": "hours",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "event_type_contains",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "severity",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "user",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "int",
+          "default": 2000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-events"
+    },
+    "list_farms": {
+      "args": [
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "name_contains",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[bool]",
+          "default": null,
+          "name": "enabled",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-farms"
+    },
+    "list_gateways": {
+      "args": [
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-gateways"
+    },
+    "list_global_application_entitlements": {
+      "args": [
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-global-application-entitlements"
+    },
+    "list_global_desktop_entitlements": {
+      "args": [
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-global-desktop-entitlements"
+    },
+    "list_global_sessions": {
+      "args": [
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-global-sessions"
+    },
+    "list_hosts_or_clusters": {
+      "args": [
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "vcenter_id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "datacenter_id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-hosts-or-clusters"
+    },
+    "list_instant_clone_domain_accounts": {
+      "args": [
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-instant-clone-domain-accounts"
+    },
+    "list_machines": {
+      "args": [
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "pool_name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "state",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "name_contains",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "user",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 5000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-machines"
+    },
+    "list_machines_in_maintenance": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-list-machines-in-maintenance"
+    },
+    "list_networks": {
+      "args": [
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "vcenter_id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "host_or_cluster_id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-networks"
+    },
+    "list_pods": {
+      "args": [
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-pods"
+    },
+    "list_pool_machines": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pool_name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "state",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-pool-machines"
+    },
+    "list_pool_sessions": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pool_name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "session_state",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-pool-sessions"
+    },
+    "list_problem_machines": {
+      "args": [
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "pool_name",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-problem-machines"
+    },
+    "list_rds_servers": {
+      "args": [
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "farm_id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "status",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-rds-servers"
+    },
+    "list_resource_pools": {
+      "args": [
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "vcenter_id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "host_or_cluster_id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-resource-pools"
+    },
+    "list_saml_authenticators": {
+      "args": [
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-saml-authenticators"
+    },
+    "list_sessions": {
+      "args": [
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "pool_name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "user",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "session_state",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "protocol",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "session_type",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 5000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-sessions"
+    },
+    "list_sites": {
+      "args": [
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-sites"
+    },
+    "list_true_sso": {
+      "args": [
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-true-sso"
+    },
+    "list_vcenter_config": {
+      "args": [
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-vcenter-config"
+    },
+    "list_vcenter_datacenters": {
+      "args": [
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "vcenter_id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-vcenter-datacenters"
+    },
+    "list_virtual_centers": {
+      "args": [
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-virtual-centers"
+    },
+    "list_vm_folders": {
+      "args": [
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "vcenter_id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "datacenter_id",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "custom_filter",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "int",
+          "default": 1000,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-list-vm-folders"
+    },
+    "login_activity_report": {
+      "args": [
+        {
+          "annotation": "float",
+          "default": 24,
+          "name": "hours",
+          "required": false,
+          "type": "number"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-login-activity-report"
+    },
+    "logoff_all_sessions_in_pool": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pool_name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "bool",
+          "default": false,
+          "name": "forced",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "dry_run",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-logoff-all-sessions-in-pool"
+    },
+    "logoff_sessions": {
+      "args": [
+        {
+          "annotation": "list[str]",
+          "default": null,
+          "name": "session_ids",
+          "required": true,
+          "type": "array"
+        },
+        {
+          "annotation": "bool",
+          "default": false,
+          "name": "forced",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-logoff-sessions"
+    },
+    "logoff_stale_disconnected_sessions": {
+      "args": [
+        {
+          "annotation": "float",
+          "default": 8,
+          "name": "hours",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "pool_name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "forced",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "dry_run",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-logoff-stale-disconnected-sessions"
+    },
+    "logoff_user": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "user",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "bool",
+          "default": false,
+          "name": "forced",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "annotation": "bool",
+          "default": false,
+          "name": "dry_run",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-logoff-user"
+    },
+    "long_running_sessions_report": {
+      "args": [
+        {
+          "annotation": "float",
+          "default": 24,
+          "name": "hours",
+          "required": false,
+          "type": "number"
+        },
+        {
+          "annotation": "bool",
+          "default": false,
+          "name": "resolve_names",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-long-running-sessions-report"
+    },
+    "machine_agent_version_report": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-machine-agent-version-report"
+    },
+    "machine_dns_ip_list": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-machine-dns-ip-list"
+    },
+    "machine_os_report": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-machine-os-report"
+    },
+    "machine_state_summary": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-machine-state-summary"
+    },
+    "machines_without_user_report": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-machines-without-user-report"
+    },
+    "offboard_user": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "user",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "dry_run",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-offboard-user"
+    },
+    "onboard_user": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "user",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "list[str]",
+          "default": null,
+          "name": "pool_names",
+          "required": true,
+          "type": "array"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-onboard-user"
+    },
+    "outdated_agents_report": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "target_version",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-outdated-agents-report"
+    },
+    "pool_capacity_alert": {
+      "args": [
+        {
+          "annotation": "int",
+          "default": 2,
+          "name": "min_available",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-pool-capacity-alert"
+    },
+    "post_to_webhook": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "webhook_url",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "text",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": false,
+      "template": "horizon-post-to-webhook"
+    },
+    "protocol_breakdown": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-protocol-breakdown"
+    },
+    "provisioning_errors_report": {
+      "args": [
+        {
+          "annotation": "float",
+          "default": 24,
+          "name": "hours",
+          "required": false,
+          "type": "number"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-provisioning-errors-report"
+    },
+    "published_apps_inventory": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-published-apps-inventory"
+    },
+    "push_image_to_pool": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pool_name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "parent_vm_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "snapshot_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[int]",
+          "default": null,
+          "name": "start_time_ms",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "annotation": "str",
+          "default": "WAIT_FOR_LOGOFF",
+          "name": "logoff_policy",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "stop_on_first_error",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-push-image-to-pool"
+    },
+    "raw_api_call": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": "GET",
+          "name": "method",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "str",
+          "default": "/inventory/v1/desktop-pools",
+          "name": "path",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "params",
+          "required": false,
+          "type": "object"
+        },
+        {
+          "annotation": "Optional[dict]",
+          "default": null,
+          "name": "body",
+          "required": false,
+          "type": "object"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-raw-api-call"
+    },
+    "rds_server_load_report": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-rds-server-load-report"
+    },
+    "rds_servers_health": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-rds-servers-health"
+    },
+    "rebuild_machines": {
+      "args": [
+        {
+          "annotation": "list[str]",
+          "default": null,
+          "name": "machine_names",
+          "required": true,
+          "type": "array"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "dry_run",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-rebuild-machines"
+    },
+    "recent_error_events": {
+      "args": [
+        {
+          "annotation": "float",
+          "default": 24,
+          "name": "hours",
+          "required": false,
+          "type": "number"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-recent-error-events"
+    },
+    "recover_machines": {
+      "args": [
+        {
+          "annotation": "list[str]",
+          "default": null,
+          "name": "machine_names",
+          "required": true,
+          "type": "array"
+        },
+        {
+          "annotation": "bool",
+          "default": false,
+          "name": "dry_run",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-recover-machines"
+    },
+    "recover_problem_machines": {
+      "args": [
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "pool_name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "dry_run",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-recover-problem-machines"
+    },
+    "remove_app_pool_entitlement": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "app_pool_id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "list[str]",
+          "default": null,
+          "name": "users",
+          "required": true,
+          "type": "array"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-remove-app-pool-entitlement"
+    },
+    "remove_pool_entitlement": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pool_name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "list[str]",
+          "default": null,
+          "name": "users",
+          "required": true,
+          "type": "array"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-remove-pool-entitlement"
+    },
+    "reset_machines": {
+      "args": [
+        {
+          "annotation": "list[str]",
+          "default": null,
+          "name": "machine_names",
+          "required": true,
+          "type": "array"
+        },
+        {
+          "annotation": "bool",
+          "default": false,
+          "name": "dry_run",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-reset-machines"
+    },
+    "reset_problem_machines": {
+      "args": [
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "pool_name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "dry_run",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-reset-problem-machines"
+    },
+    "reset_sessions": {
+      "args": [
+        {
+          "annotation": "list[str]",
+          "default": null,
+          "name": "session_ids",
+          "required": true,
+          "type": "array"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-reset-sessions"
+    },
+    "resize_desktop_pool": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pool_name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "Optional[int]",
+          "default": null,
+          "name": "max_machines",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "annotation": "Optional[int]",
+          "default": null,
+          "name": "min_machines",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "annotation": "Optional[int]",
+          "default": null,
+          "name": "spare_machines",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-resize-desktop-pool"
+    },
+    "restart_all_machines_in_pool": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pool_name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "only_without_sessions",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "dry_run",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-restart-all-machines-in-pool"
+    },
+    "restart_machines": {
+      "args": [
+        {
+          "annotation": "list[str]",
+          "default": null,
+          "name": "machine_names",
+          "required": true,
+          "type": "array"
+        },
+        {
+          "annotation": "bool",
+          "default": false,
+          "name": "dry_run",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-restart-machines"
+    },
+    "restart_problem_machines": {
+      "args": [
+        {
+          "annotation": "Optional[str]",
+          "default": null,
+          "name": "pool_name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "dry_run",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-restart-problem-machines"
+    },
+    "rows_to_csv": {
+      "args": [
+        {
+          "annotation": "list[dict]",
+          "default": null,
+          "name": "rows",
+          "required": true,
+          "type": "array"
+        }
+      ],
+      "has_horizon": false,
+      "template": "horizon-rows-to-csv"
+    },
+    "search_ad_users_or_groups": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "name_contains",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "int",
+          "default": 50,
+          "name": "max_results",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-search-ad-users-or-groups"
+    },
+    "send_message_to_sessions": {
+      "args": [
+        {
+          "annotation": "list[str]",
+          "default": null,
+          "name": "session_ids",
+          "required": true,
+          "type": "array"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "message",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "str",
+          "default": "INFO",
+          "name": "message_type",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-send-message-to-sessions"
+    },
+    "send_message_to_user": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "user",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "message",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "str",
+          "default": "INFO",
+          "name": "message_type",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-send-message-to-user"
+    },
+    "session_summary": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-session-summary"
+    },
+    "set_maintenance_mode": {
+      "args": [
+        {
+          "annotation": "list[str]",
+          "default": null,
+          "name": "machine_names",
+          "required": true,
+          "type": "array"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "enter",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-set-maintenance-mode"
+    },
+    "set_pool_description": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pool_name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "description",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-set-pool-description"
+    },
+    "set_pool_disconnect_timeout": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pool_name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "int",
+          "default": null,
+          "name": "minutes",
+          "required": true,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-set-pool-disconnect-timeout"
+    },
+    "set_pool_display_name": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pool_name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "display_name",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-set-pool-display-name"
+    },
+    "set_pool_provisioning": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pool_name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "enable",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-set-pool-provisioning"
+    },
+    "test_connection": {
+      "args": [],
+      "has_horizon": true,
+      "template": "horizon-test-connection"
+    },
+    "top_users_by_session_time": {
+      "args": [
+        {
+          "annotation": "int",
+          "default": 20,
+          "name": "top",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-top-users-by-session-time"
+    },
+    "unassign_user_from_machine": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "machine_name",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-unassign-user-from-machine"
+    },
+    "update_desktop_pool": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "pool_name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "dict",
+          "default": null,
+          "name": "changes",
+          "required": true,
+          "type": "object"
+        },
+        {
+          "annotation": "bool",
+          "default": true,
+          "name": "dry_run",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-update-desktop-pool"
+    },
+    "user_lookup": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "user",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-user-lookup"
+    },
+    "wait_for_machine_state": {
+      "args": [
+        {
+          "annotation": "str",
+          "default": null,
+          "name": "machine_name",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "annotation": "str",
+          "default": "AVAILABLE",
+          "name": "wanted_state",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "annotation": "int",
+          "default": 900,
+          "name": "timeout_seconds",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "annotation": "int",
+          "default": 15,
+          "name": "poll_seconds",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "has_horizon": true,
+      "template": "horizon-wait-for-machine-state"
+    }
+  }
+}

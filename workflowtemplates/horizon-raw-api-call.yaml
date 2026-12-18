@@ -1,0 +1,113 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: horizon-raw-api-call
+  labels:
+    app.kubernetes.io/name: horizon-workflows
+    app.kubernetes.io/component: workflow-template
+    app.kubernetes.io/part-of: horizon
+    app.kubernetes.io/managed-by: horizon-git-sync
+    horizon.vmware/task: raw_api_call
+  annotations:
+    workflows.argoproj.io/title: raw_api_call
+    workflows.argoproj.io/description: Call ANY Horizon REST endpoint (escape hatch)
+    horizon.vmware/source-script: horizon_tasks/scripts/raw_api_call.py
+spec:
+  entrypoint: main
+  serviceAccountName: argo-workflow
+  ttlStrategy:
+    secondsAfterCompletion: 3600
+  arguments:
+    parameters:
+    - name: method
+      description: 'Optional str (default: ''GET'')'
+      default: GET
+    - name: path
+      description: 'Optional str (default: ''/inventory/v1/desktop-pools'')'
+      default: /inventory/v1/desktop-pools
+    - name: params
+      description: 'Optional Optional[dict] (default: None)'
+      default: ''
+    - name: body
+      description: 'Optional Optional[dict] (default: None)'
+      default: ''
+  volumes:
+  - name: work
+    emptyDir: {}
+  templates:
+  - name: main
+    initContainers:
+    - name: fetch-horizon-workflows
+      image: docker.io/alpine/git:2.45.2
+      imagePullPolicy: IfNotPresent
+      command:
+      - sh
+      - -c
+      args:
+      - 'set -eu
+
+        git clone --depth 1 --branch main https://github.com/mehrabix/argo-horizon-workflows.git /work/repo
+
+        '
+      volumeMounts:
+      - name: work
+        mountPath: /work
+    container:
+      name: main
+      image: docker.io/library/python:3.12-slim
+      imagePullPolicy: IfNotPresent
+      command:
+      - sh
+      - -c
+      args:
+      - 'set -euo pipefail
+
+        python -m pip install --quiet --disable-pip-version-check requests
+
+        exec python /work/repo/runner/run_task.py --task ''raw_api_call''
+
+        '
+      env:
+      - name: HORIZON_TASK
+        value: raw_api_call
+      - name: HORIZON_PARAM_METHOD
+        value: '{{workflow.parameters.method}}'
+      - name: HORIZON_PARAM_PATH
+        value: '{{workflow.parameters.path}}'
+      - name: HORIZON_PARAM_PARAMS
+        value: '{{workflow.parameters.params}}'
+      - name: HORIZON_PARAM_BODY
+        value: '{{workflow.parameters.body}}'
+      - name: HORIZON_URL
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: url
+            optional: true
+      - name: HORIZON_USERNAME
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: username
+            optional: true
+      - name: HORIZON_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: password
+            optional: true
+      - name: HORIZON_DOMAIN
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: domain
+            optional: true
+      - name: HORIZON_VERIFY_SSL
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: verify_ssl
+            optional: true
+      volumeMounts:
+      - name: work
+        mountPath: /work

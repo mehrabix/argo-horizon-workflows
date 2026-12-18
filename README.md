@@ -1,0 +1,81 @@
+# Argo Horizon Workflows
+
+Argo Workflows templates for VMware Horizon. Every Horizon task from
+`windmill-horizon` is exposed as its own `WorkflowTemplate` with an input
+parameter form generated from the task's `main()` signature.
+
+This repository is separate from
+[`argo-workflows-keycloak-totp`](https://github.com/mehrabix/argo-workflows-keycloak-totp)
+(Argo Workflows + Keycloak OIDC SSO + mandatory TOTP) and from the Airflow
+repositories.
+
+## Repository layout
+
+```text
+.
+├── workflowtemplates/
+│   └── horizon-<task>.yaml       # 141 individual WorkflowTemplates
+├── lib/
+│   └── horizon_tasks.zip         # shared Horizon client/task package
+├── runner/
+│   └── run_task.py               # in-pod runner (reads HORIZON_PARAM_* env)
+├── param_schema.json             # generated argument schema for the runner
+└── README.md
+```
+
+- Template name: `horizon-<task>` (for example `horizon-rows-to-csv`).
+- Labels: `app.kubernetes.io/part-of=horizon`, `horizon.vmware/task=<task>`,
+  `app.kubernetes.io/managed-by=horizon-git-sync`.
+- Each template is a single-step workflow, uses ServiceAccount `argo-workflow`,
+  and exposes each non-credential script argument as an Argo parameter.
+- Required parameters have no default. Optional parameters keep the script
+  default; boolean parameters use a `true`/`false` dropdown.
+- Horizon REST tasks read credentials from the Kubernetes Secret
+  `argo/horizon-credentials` in namespace `argo`; credentials are not stored in
+  this repository.
+
+## Horizon credentials
+
+Create the Secret directly from the cluster shell (do not commit values):
+
+```bash
+kubectl -n argo create secret generic horizon-credentials \
+  --from-literal=url=https://horizon-cs01.example.com \
+  --from-literal=username=service-account \
+  --from-literal=password='...' \
+  --from-literal=domain=CORP \
+  --from-literal=verify_ssl=true
+```
+
+Tasks that do not call the Horizon API (such as `rows_to_csv`) run without
+this Secret. Tasks that do call Horizon fail with a clear error until the
+Secret is configured.
+
+## Git-based sync
+
+The deployment repository `mehrabix/argo-workflows-keycloak-totp` runs a
+`horizon-template-sync` Deployment in namespace `argo`:
+
+- a `git-sync` sidecar (same pattern as Airflow) polls this repository's
+  `main` branch every 30 seconds into a shared `emptyDir`;
+- an `alpine/k8s` applier container runs `kubectl apply` on
+  `workflowtemplates/`, then prunes any `horizon-git-sync`-managed template
+  whose file was removed from the repository.
+
+Every workflow pod's init container also clones the latest `main` branch to
+run `runner/run_task.py` and load `lib/horizon_tasks.zip`, so changes to the
+runner, schema, or helper package are picked up on the next workflow run.
+
+## Running a workflow
+
+From the Argo UI (`http://localhost:2746` after SSO login), open
+**Templates**, choose a `horizon-*` template, fill the generated parameter
+form, and submit.
+
+The same template can be submitted with the Argo CLI. Example (no Horizon
+credentials required):
+
+```bash
+argo submit --from workflowtemplate/horizon-rows-to-csv -n argo \
+  -p 'rows=[{"a":1,"b":2}]' --serviceaccount argo-workflow
+```

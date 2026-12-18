@@ -1,0 +1,103 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: horizon-list-ad-domains-config
+  labels:
+    app.kubernetes.io/name: horizon-workflows
+    app.kubernetes.io/component: workflow-template
+    app.kubernetes.io/part-of: horizon
+    app.kubernetes.io/managed-by: horizon-git-sync
+    horizon.vmware/task: list_ad_domains_config
+  annotations:
+    workflows.argoproj.io/title: list_ad_domains_config
+    workflows.argoproj.io/description: List Active Directory domain configuration
+    horizon.vmware/source-script: horizon_tasks/scripts/list_ad_domains_config.py
+spec:
+  entrypoint: main
+  serviceAccountName: argo-workflow
+  ttlStrategy:
+    secondsAfterCompletion: 3600
+  arguments:
+    parameters:
+    - name: custom_filter
+      description: 'Optional Optional[dict] (default: None)'
+      default: ''
+    - name: max_results
+      description: 'Optional int (default: 1000)'
+      default: '1000'
+  volumes:
+  - name: work
+    emptyDir: {}
+  templates:
+  - name: main
+    initContainers:
+    - name: fetch-horizon-workflows
+      image: docker.io/alpine/git:2.45.2
+      imagePullPolicy: IfNotPresent
+      command:
+      - sh
+      - -c
+      args:
+      - 'set -eu
+
+        git clone --depth 1 --branch main https://github.com/mehrabix/argo-horizon-workflows.git /work/repo
+
+        '
+      volumeMounts:
+      - name: work
+        mountPath: /work
+    container:
+      name: main
+      image: docker.io/library/python:3.12-slim
+      imagePullPolicy: IfNotPresent
+      command:
+      - sh
+      - -c
+      args:
+      - 'set -euo pipefail
+
+        python -m pip install --quiet --disable-pip-version-check requests
+
+        exec python /work/repo/runner/run_task.py --task ''list_ad_domains_config''
+
+        '
+      env:
+      - name: HORIZON_TASK
+        value: list_ad_domains_config
+      - name: HORIZON_PARAM_CUSTOM_FILTER
+        value: '{{workflow.parameters.custom_filter}}'
+      - name: HORIZON_PARAM_MAX_RESULTS
+        value: '{{workflow.parameters.max_results}}'
+      - name: HORIZON_URL
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: url
+            optional: true
+      - name: HORIZON_USERNAME
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: username
+            optional: true
+      - name: HORIZON_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: password
+            optional: true
+      - name: HORIZON_DOMAIN
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: domain
+            optional: true
+      - name: HORIZON_VERIFY_SSL
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: verify_ssl
+            optional: true
+      volumeMounts:
+      - name: work
+        mountPath: /work

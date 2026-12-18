@@ -1,0 +1,123 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: horizon-push-image-to-pool
+  labels:
+    app.kubernetes.io/name: horizon-workflows
+    app.kubernetes.io/component: workflow-template
+    app.kubernetes.io/part-of: horizon
+    app.kubernetes.io/managed-by: horizon-git-sync
+    horizon.vmware/task: push_image_to_pool
+  annotations:
+    workflows.argoproj.io/title: push_image_to_pool
+    workflows.argoproj.io/description: Push a new golden image (snapshot) to an instant-clone pool
+    horizon.vmware/source-script: horizon_tasks/scripts/push_image_to_pool.py
+spec:
+  entrypoint: main
+  serviceAccountName: argo-workflow
+  ttlStrategy:
+    secondsAfterCompletion: 3600
+  arguments:
+    parameters:
+    - name: pool_name
+      description: Required str
+    - name: parent_vm_id
+      description: Required str
+    - name: snapshot_id
+      description: Required str
+    - name: start_time_ms
+      description: 'Optional Optional[int] (default: None)'
+      default: ''
+    - name: logoff_policy
+      description: 'Optional str (default: ''WAIT_FOR_LOGOFF'')'
+      default: WAIT_FOR_LOGOFF
+    - name: stop_on_first_error
+      description: 'Optional bool (default: True)'
+      default: 'true'
+      enum:
+      - 'true'
+      - 'false'
+  volumes:
+  - name: work
+    emptyDir: {}
+  templates:
+  - name: main
+    initContainers:
+    - name: fetch-horizon-workflows
+      image: docker.io/alpine/git:2.45.2
+      imagePullPolicy: IfNotPresent
+      command:
+      - sh
+      - -c
+      args:
+      - 'set -eu
+
+        git clone --depth 1 --branch main https://github.com/mehrabix/argo-horizon-workflows.git /work/repo
+
+        '
+      volumeMounts:
+      - name: work
+        mountPath: /work
+    container:
+      name: main
+      image: docker.io/library/python:3.12-slim
+      imagePullPolicy: IfNotPresent
+      command:
+      - sh
+      - -c
+      args:
+      - 'set -euo pipefail
+
+        python -m pip install --quiet --disable-pip-version-check requests
+
+        exec python /work/repo/runner/run_task.py --task ''push_image_to_pool''
+
+        '
+      env:
+      - name: HORIZON_TASK
+        value: push_image_to_pool
+      - name: HORIZON_PARAM_POOL_NAME
+        value: '{{workflow.parameters.pool_name}}'
+      - name: HORIZON_PARAM_PARENT_VM_ID
+        value: '{{workflow.parameters.parent_vm_id}}'
+      - name: HORIZON_PARAM_SNAPSHOT_ID
+        value: '{{workflow.parameters.snapshot_id}}'
+      - name: HORIZON_PARAM_START_TIME_MS
+        value: '{{workflow.parameters.start_time_ms}}'
+      - name: HORIZON_PARAM_LOGOFF_POLICY
+        value: '{{workflow.parameters.logoff_policy}}'
+      - name: HORIZON_PARAM_STOP_ON_FIRST_ERROR
+        value: '{{workflow.parameters.stop_on_first_error}}'
+      - name: HORIZON_URL
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: url
+            optional: true
+      - name: HORIZON_USERNAME
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: username
+            optional: true
+      - name: HORIZON_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: password
+            optional: true
+      - name: HORIZON_DOMAIN
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: domain
+            optional: true
+      - name: HORIZON_VERIFY_SSL
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: verify_ssl
+            optional: true
+      volumeMounts:
+      - name: work
+        mountPath: /work
