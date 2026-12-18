@@ -23,7 +23,7 @@ spec:
       description: Required str
     - name: pool_name
       description: 'Optional Optional[str] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
     - name: message_type
       description: 'Optional str (default: ''WARNING'')'
       default: WARNING

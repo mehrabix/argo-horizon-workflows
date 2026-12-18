@@ -51,7 +51,10 @@ or in GitHub's web UI.
   - Pure helpers (`rows_to_csv`, `post_to_webhook`) have the two-step DAG
     `validate-params -> run-task` and do not require Horizon credentials.
 - Required parameters have no default. Optional parameters keep the script
-  default; boolean parameters use a `true`/`false` dropdown.
+  default; boolean parameters use a `true`/`false` dropdown. Optional
+  parameters whose Python default is `None` use the sentinel default
+  `__HORIZON_NONE__` (converted back to `None` by `runner/run_task.py`),
+  because Argo treats an empty-string default as unset.
 - Horizon REST tasks read credentials from the Kubernetes Secret
   `argo/horizon-credentials` in namespace `argo`; credentials are not stored in
   this repository.

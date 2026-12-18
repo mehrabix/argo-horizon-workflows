@@ -23,7 +23,7 @@ spec:
       description: Required str
     - name: session_state
       description: 'Optional Optional[str] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
   volumes:
   - name: work
     emptyDir: {}

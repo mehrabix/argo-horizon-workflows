@@ -21,22 +21,22 @@ spec:
     parameters:
     - name: pool_name
       description: 'Optional Optional[str] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
     - name: user
       description: 'Optional Optional[str] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
     - name: session_state
       description: 'Optional Optional[str] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
     - name: protocol
       description: 'Optional Optional[str] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
     - name: session_type
       description: 'Optional Optional[str] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
     - name: custom_filter
       description: 'Optional Optional[dict] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
     - name: max_results
       description: 'Optional int (default: 5000)'
       default: '5000'

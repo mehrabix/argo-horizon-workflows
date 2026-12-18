@@ -21,7 +21,7 @@ spec:
     parameters:
     - name: pool_name
       description: 'Optional Optional[str] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
   volumes:
   - name: work
     emptyDir: {}

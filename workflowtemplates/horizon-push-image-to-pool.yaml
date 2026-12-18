@@ -27,7 +27,7 @@ spec:
       description: Required str
     - name: start_time_ms
       description: 'Optional Optional[int] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
     - name: logoff_policy
       description: 'Optional str (default: ''WAIT_FOR_LOGOFF'')'
       default: WAIT_FOR_LOGOFF

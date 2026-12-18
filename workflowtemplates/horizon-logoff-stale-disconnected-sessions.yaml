@@ -24,7 +24,7 @@ spec:
       default: '8'
     - name: pool_name
       description: 'Optional Optional[str] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
     - name: forced
       description: 'Optional bool (default: True)'
       default: 'true'

@@ -27,10 +27,10 @@ spec:
       default: /inventory/v1/desktop-pools
     - name: params
       description: 'Optional Optional[dict] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
     - name: body
       description: 'Optional Optional[dict] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
   volumes:
   - name: work
     emptyDir: {}

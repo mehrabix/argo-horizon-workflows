@@ -21,16 +21,17 @@ spec:
     parameters:
     - name: name_contains
       description: 'Optional Optional[str] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
     - name: enabled
       description: 'Optional Optional[bool] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
       enum:
       - 'true'
       - 'false'
+      - __HORIZON_NONE__
     - name: custom_filter
       description: 'Optional Optional[dict] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
     - name: max_results
       description: 'Optional int (default: 1000)'
       default: '1000'

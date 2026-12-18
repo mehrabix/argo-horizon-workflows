@@ -23,13 +23,13 @@ spec:
       description: Required str
     - name: max_machines
       description: 'Optional Optional[int] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
     - name: min_machines
       description: 'Optional Optional[int] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
     - name: spare_machines
       description: 'Optional Optional[int] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
   volumes:
   - name: work
     emptyDir: {}

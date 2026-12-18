@@ -24,13 +24,13 @@ spec:
       default: '24'
     - name: event_type_contains
       description: 'Optional Optional[str] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
     - name: severity
       description: 'Optional Optional[str] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
     - name: user
       description: 'Optional Optional[str] (default: None)'
-      default: ''
+      default: __HORIZON_NONE__
     - name: max_results
       description: 'Optional int (default: 2000)'
       default: '2000'
