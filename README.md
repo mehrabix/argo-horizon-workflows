@@ -17,13 +17,21 @@ equivalent workflows), and from `airflow-totp`.
 .
 ├── workflowtemplates/
 │   └── horizon-<task>.yaml       # 141 individual WorkflowTemplates
-├── lib/
-│   └── horizon_tasks.zip         # shared Horizon client/task package
+├── horizon_tasks/
+│   ├── __init__.py
+│   ├── client.py                 # shared Horizon REST client
+│   ├── runner.py
+│   └── scripts/
+│       └── <task>.py             # 141 individual task modules (plain .py)
 ├── runner/
 │   └── run_task.py               # in-pod runner (reads HORIZON_PARAM_* env)
 ├── param_schema.json             # generated argument schema for the runner
 └── README.md
 ```
+
+All Horizon task Python code is stored as plain `.py` files under
+`horizon_tasks/` (no zip archive), so it can be edited directly in any editor
+or in GitHub's web UI.
 
 - Template name: `horizon-<task>` (for example `horizon-rows-to-csv`).
 - Labels: `app.kubernetes.io/part-of=horizon`, `horizon.vmware/task=<task>`,
@@ -65,8 +73,9 @@ The deployment repository `mehrabix/argo-workflows-keycloak-totp` runs a
   whose file was removed from the repository.
 
 Every workflow pod's init container also clones the latest `main` branch to
-run `runner/run_task.py` and load `lib/horizon_tasks.zip`, so changes to the
-runner, schema, or helper package are picked up on the next workflow run.
+run `runner/run_task.py` and import the plain Python package under
+`horizon_tasks/`, so changes to the runner, schema, or task `.py` files are
+picked up on the next workflow run.
 The init container uses `docker.io/alpine/git:2.45.2`; the main container uses
 `docker.io/library/python:3.12-slim` and installs `requests` before running the
 selected task.

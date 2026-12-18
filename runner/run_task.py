@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(REPO_ROOT / 'lib' / 'horizon_tasks.zip'))
+sys.path.insert(0, str(REPO_ROOT))
 
 SCHEMA = json.loads((REPO_ROOT / 'param_schema.json').read_text())
 
