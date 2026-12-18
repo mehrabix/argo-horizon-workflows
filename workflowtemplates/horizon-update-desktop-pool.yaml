@@ -25,6 +25,7 @@ spec:
       description: Required dict
     - name: dry_run
       description: 'Optional bool (default: True)'
+      value: 'true'
       default: 'true'
       enum:
       - 'true'

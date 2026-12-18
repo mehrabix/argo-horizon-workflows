@@ -21,9 +21,11 @@ spec:
     parameters:
     - name: min_hours
       description: 'Optional float (default: 0)'
+      value: '0'
       default: '0'
     - name: resolve_names
       description: 'Optional bool (default: False)'
+      value: 'false'
       default: 'false'
       enum:
       - 'true'

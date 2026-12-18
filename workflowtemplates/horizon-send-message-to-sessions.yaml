@@ -25,6 +25,7 @@ spec:
       description: Required str
     - name: message_type
       description: 'Optional str (default: ''INFO'')'
+      value: INFO
       default: INFO
   volumes:
   - name: work

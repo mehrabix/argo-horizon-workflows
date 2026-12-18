@@ -21,18 +21,22 @@ spec:
     parameters:
     - name: hours
       description: 'Optional float (default: 8)'
+      value: '8'
       default: '8'
     - name: pool_name
       description: 'Optional Optional[str] (default: None)'
-      default: __HORIZON_NONE__
+      value: ''
+      default: ''
     - name: forced
       description: 'Optional bool (default: True)'
+      value: 'true'
       default: 'true'
       enum:
       - 'true'
       - 'false'
     - name: dry_run
       description: 'Optional bool (default: True)'
+      value: 'true'
       default: 'true'
       enum:
       - 'true'

@@ -21,16 +21,20 @@ spec:
     parameters:
     - name: method
       description: 'Optional str (default: ''GET'')'
+      value: GET
       default: GET
     - name: path
       description: 'Optional str (default: ''/inventory/v1/desktop-pools'')'
+      value: /inventory/v1/desktop-pools
       default: /inventory/v1/desktop-pools
     - name: params
       description: 'Optional Optional[dict] (default: None)'
-      default: __HORIZON_NONE__
+      value: ''
+      default: ''
     - name: body
       description: 'Optional Optional[dict] (default: None)'
-      default: __HORIZON_NONE__
+      value: ''
+      default: ''
   volumes:
   - name: work
     emptyDir: {}

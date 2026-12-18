@@ -21,9 +21,11 @@ spec:
     parameters:
     - name: custom_filter
       description: 'Optional Optional[dict] (default: None)'
-      default: __HORIZON_NONE__
+      value: ''
+      default: ''
     - name: max_results
       description: 'Optional int (default: 1000)'
+      value: '1000'
       default: '1000'
   volumes:
   - name: work

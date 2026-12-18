@@ -23,18 +23,21 @@ spec:
       description: Required list[str]
     - name: delete_from_disk
       description: 'Optional bool (default: True)'
+      value: 'true'
       default: 'true'
       enum:
       - 'true'
       - 'false'
     - name: force_logoff
       description: 'Optional bool (default: False)'
+      value: 'false'
       default: 'false'
       enum:
       - 'true'
       - 'false'
     - name: dry_run
       description: 'Optional bool (default: True)'
+      value: 'true'
       default: 'true'
       enum:
       - 'true'

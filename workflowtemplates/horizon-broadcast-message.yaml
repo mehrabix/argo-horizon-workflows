@@ -23,12 +23,15 @@ spec:
       description: Required str
     - name: pool_name
       description: 'Optional Optional[str] (default: None)'
-      default: __HORIZON_NONE__
+      value: ''
+      default: ''
     - name: message_type
       description: 'Optional str (default: ''WARNING'')'
+      value: WARNING
       default: WARNING
     - name: dry_run
       description: 'Optional bool (default: True)'
+      value: 'true'
       default: 'true'
       enum:
       - 'true'

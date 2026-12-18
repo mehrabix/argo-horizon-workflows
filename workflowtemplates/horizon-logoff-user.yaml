@@ -23,12 +23,14 @@ spec:
       description: Required str
     - name: forced
       description: 'Optional bool (default: False)'
+      value: 'false'
       default: 'false'
       enum:
       - 'true'
       - 'false'
     - name: dry_run
       description: 'Optional bool (default: False)'
+      value: 'false'
       default: 'false'
       enum:
       - 'true'

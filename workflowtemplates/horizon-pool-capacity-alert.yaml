@@ -21,6 +21,7 @@ spec:
     parameters:
     - name: min_available
       description: 'Optional int (default: 2)'
+      value: '2'
       default: '2'
   volumes:
   - name: work

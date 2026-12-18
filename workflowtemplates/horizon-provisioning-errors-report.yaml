@@ -21,6 +21,7 @@ spec:
     parameters:
     - name: hours
       description: 'Optional float (default: 24)'
+      value: '24'
       default: '24'
   volumes:
   - name: work

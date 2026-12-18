@@ -23,6 +23,7 @@ spec:
       description: Required str
     - name: max_results
       description: 'Optional int (default: 50)'
+      value: '50'
       default: '50'
   volumes:
   - name: work

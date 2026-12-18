@@ -23,7 +23,6 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 SCHEMA = json.loads((REPO_ROOT / 'param_schema.json').read_text())
-NONE_SENTINEL = '__HORIZON_NONE__'
 
 
 class TaskInputError(RuntimeError):
@@ -54,7 +53,7 @@ def convert(arg: dict, raw: str | None):
             raise TaskInputError(f"Missing required parameter: {name}")
         return default
 
-    if raw == '' or (default is None and raw == NONE_SENTINEL):
+    if raw == '':
         if required:
             raise TaskInputError(f"Missing required parameter: {name}")
         if default is None:

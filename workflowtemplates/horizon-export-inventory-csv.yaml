@@ -22,6 +22,7 @@ spec:
     parameters:
     - name: kind
       description: 'Optional str (default: ''machines'')'
+      value: machines
       default: machines
   volumes:
   - name: work

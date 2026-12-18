@@ -23,9 +23,11 @@ spec:
       description: Required str
     - name: action
       description: 'Optional str (default: ''restart'')'
+      value: restart
       default: restart
     - name: dry_run
       description: 'Optional bool (default: True)'
+      value: 'true'
       default: 'true'
       enum:
       - 'true'

@@ -23,7 +23,8 @@ spec:
       description: Required str
     - name: state
       description: 'Optional Optional[str] (default: None)'
-      default: __HORIZON_NONE__
+      value: ''
+      default: ''
   volumes:
   - name: work
     emptyDir: {}

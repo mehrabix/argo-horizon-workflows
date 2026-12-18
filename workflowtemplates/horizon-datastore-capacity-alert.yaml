@@ -25,6 +25,7 @@ spec:
       description: Required str
     - name: min_free_percent
       description: 'Optional float (default: 15)'
+      value: '15'
       default: '15'
   volumes:
   - name: work

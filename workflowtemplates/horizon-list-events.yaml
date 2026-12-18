@@ -21,18 +21,23 @@ spec:
     parameters:
     - name: hours
       description: 'Optional float (default: 24)'
+      value: '24'
       default: '24'
     - name: event_type_contains
       description: 'Optional Optional[str] (default: None)'
-      default: __HORIZON_NONE__
+      value: ''
+      default: ''
     - name: severity
       description: 'Optional Optional[str] (default: None)'
-      default: __HORIZON_NONE__
+      value: ''
+      default: ''
     - name: user
       description: 'Optional Optional[str] (default: None)'
-      default: __HORIZON_NONE__
+      value: ''
+      default: ''
     - name: max_results
       description: 'Optional int (default: 2000)'
+      value: '2000'
       default: '2000'
   volumes:
   - name: work

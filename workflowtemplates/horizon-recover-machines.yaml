@@ -23,6 +23,7 @@ spec:
       description: Required list[str]
     - name: dry_run
       description: 'Optional bool (default: False)'
+      value: 'false'
       default: 'false'
       enum:
       - 'true'

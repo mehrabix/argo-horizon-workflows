@@ -21,9 +21,11 @@ spec:
     parameters:
     - name: hours
       description: 'Optional float (default: 24)'
+      value: '24'
       default: '24'
     - name: resolve_names
       description: 'Optional bool (default: False)'
+      value: 'false'
       default: 'false'
       enum:
       - 'true'

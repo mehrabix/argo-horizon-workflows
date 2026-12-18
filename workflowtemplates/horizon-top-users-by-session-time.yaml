@@ -21,6 +21,7 @@ spec:
     parameters:
     - name: top
       description: 'Optional int (default: 20)'
+      value: '20'
       default: '20'
   volumes:
   - name: work

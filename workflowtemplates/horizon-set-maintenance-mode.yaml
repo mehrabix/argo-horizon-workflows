@@ -23,6 +23,7 @@ spec:
       description: Required list[str]
     - name: enter
       description: 'Optional bool (default: True)'
+      value: 'true'
       default: 'true'
       enum:
       - 'true'
