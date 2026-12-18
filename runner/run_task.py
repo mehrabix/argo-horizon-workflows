@@ -4,6 +4,9 @@
 Parameters arrive as HORIZON_PARAM_<NAME> environment variables populated from
 the WorkflowTemplate parameter form. Horizon REST credentials come from the
 optional Kubernetes Secret `argo/horizon-credentials` exposed as HORIZON_* env.
+
+Use --validate-only to validate parameter conversion without importing or
+executing the task (used by the validate-params DAG step).
 """
 from __future__ import annotations
 
@@ -107,7 +110,9 @@ def horizon_config() -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument('--task', required=True)
-    task = parser.parse_args().task
+    parser.add_argument('--validate-only', action='store_true')
+    args = parser.parse_args()
+    task = args.task
 
     meta = SCHEMA.get('tasks', {}).get(task)
     if not meta:
@@ -117,6 +122,15 @@ def main() -> int:
     kwargs = {}
     for arg in meta['args']:
         kwargs[arg['name']] = convert(arg, os.environ.get(_env_name(arg['name'])))
+
+    if args.validate_only:
+        print(json.dumps({
+            'task': task,
+            'validated': True,
+            'requires_horizon': bool(meta.get('has_horizon')),
+            'parameters': sorted(kwargs),
+        }, indent=2))
+        return 0
 
     fn = importlib.import_module(f'horizon_tasks.scripts.{task}').main
     if 'horizon' in inspect.signature(fn).parameters:

@@ -24,6 +24,16 @@ spec:
     emptyDir: {}
   templates:
   - name: main
+    dag:
+      tasks:
+      - name: validate-params
+        template: validate-params
+      - name: check-credentials
+        template: check-credentials
+      - name: run-task
+        template: run-task
+        depends: validate-params && check-credentials
+  - name: validate-params
     initContainers:
     - name: fetch-horizon-workflows
       image: docker.io/alpine/git:2.45.2
@@ -41,7 +51,80 @@ spec:
       - name: work
         mountPath: /work
     container:
-      name: main
+      name: validate-params
+      image: docker.io/library/python:3.12-slim
+      imagePullPolicy: IfNotPresent
+      command:
+      - sh
+      - -c
+      args:
+      - 'set -eu
+
+        exec python /work/repo/runner/run_task.py --task ''protocol_breakdown'' --validate-only
+
+        '
+      env:
+      - &id001
+        name: HORIZON_TASK
+        value: protocol_breakdown
+      volumeMounts:
+      - name: work
+        mountPath: /work
+  - name: check-credentials
+    container:
+      name: check-credentials
+      image: docker.io/library/python:3.12-slim
+      imagePullPolicy: IfNotPresent
+      command:
+      - sh
+      - -c
+      args:
+      - "set -eu\nmissing=0\nfor key in HORIZON_URL HORIZON_USERNAME HORIZON_PASSWORD; do\n  if [ -z \"$(printenv \"$key\"\
+        \ 2>/dev/null || true)\" ]; then\n    echo \"ERROR: $key is missing from Kubernetes Secret argo/horizon-credentials\"\
+        \ >&2\n    missing=1\n  fi\ndone\nif [ \"$missing\" -ne 0 ]; then\n  echo \"Create Secret argo/horizon-credentials\
+        \ with keys url, username, password, domain, verify_ssl (see README).\" >&2\n  exit 1\nfi\necho \"Horizon credentials\
+        \ are configured\"\n"
+      env:
+      - &id002
+        name: HORIZON_URL
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: url
+            optional: true
+      - &id003
+        name: HORIZON_USERNAME
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: username
+            optional: true
+      - &id004
+        name: HORIZON_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            name: horizon-credentials
+            key: password
+            optional: true
+  - name: run-task
+    initContainers:
+    - name: fetch-horizon-workflows
+      image: docker.io/alpine/git:2.45.2
+      imagePullPolicy: IfNotPresent
+      command:
+      - sh
+      - -c
+      args:
+      - 'set -eu
+
+        git clone --depth 1 --branch main https://github.com/mehrabix/argo-horizon-workflows.git /work/repo
+
+        '
+      volumeMounts:
+      - name: work
+        mountPath: /work
+    container:
+      name: run-task
       image: docker.io/library/python:3.12-slim
       imagePullPolicy: IfNotPresent
       command:
@@ -56,26 +139,10 @@ spec:
 
         '
       env:
-      - name: HORIZON_TASK
-        value: protocol_breakdown
-      - name: HORIZON_URL
-        valueFrom:
-          secretKeyRef:
-            name: horizon-credentials
-            key: url
-            optional: true
-      - name: HORIZON_USERNAME
-        valueFrom:
-          secretKeyRef:
-            name: horizon-credentials
-            key: username
-            optional: true
-      - name: HORIZON_PASSWORD
-        valueFrom:
-          secretKeyRef:
-            name: horizon-credentials
-            key: password
-            optional: true
+      - *id001
+      - *id002
+      - *id003
+      - *id004
       - name: HORIZON_DOMAIN
         valueFrom:
           secretKeyRef:

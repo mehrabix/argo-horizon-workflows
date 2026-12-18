@@ -28,6 +28,14 @@ spec:
     emptyDir: {}
   templates:
   - name: main
+    dag:
+      tasks:
+      - name: validate-params
+        template: validate-params
+      - name: run-task
+        template: run-task
+        depends: validate-params
+  - name: validate-params
     initContainers:
     - name: fetch-horizon-workflows
       image: docker.io/alpine/git:2.45.2
@@ -45,7 +53,50 @@ spec:
       - name: work
         mountPath: /work
     container:
-      name: main
+      name: validate-params
+      image: docker.io/library/python:3.12-slim
+      imagePullPolicy: IfNotPresent
+      command:
+      - sh
+      - -c
+      args:
+      - 'set -eu
+
+        exec python /work/repo/runner/run_task.py --task ''post_to_webhook'' --validate-only
+
+        '
+      env:
+      - &id001
+        name: HORIZON_TASK
+        value: post_to_webhook
+      - &id002
+        name: HORIZON_PARAM_WEBHOOK_URL
+        value: '{{workflow.parameters.webhook_url}}'
+      - &id003
+        name: HORIZON_PARAM_TEXT
+        value: '{{workflow.parameters.text}}'
+      volumeMounts:
+      - name: work
+        mountPath: /work
+  - name: run-task
+    initContainers:
+    - name: fetch-horizon-workflows
+      image: docker.io/alpine/git:2.45.2
+      imagePullPolicy: IfNotPresent
+      command:
+      - sh
+      - -c
+      args:
+      - 'set -eu
+
+        git clone --depth 1 --branch main https://github.com/mehrabix/argo-horizon-workflows.git /work/repo
+
+        '
+      volumeMounts:
+      - name: work
+        mountPath: /work
+    container:
+      name: run-task
       image: docker.io/library/python:3.12-slim
       imagePullPolicy: IfNotPresent
       command:
@@ -60,12 +111,9 @@ spec:
 
         '
       env:
-      - name: HORIZON_TASK
-        value: post_to_webhook
-      - name: HORIZON_PARAM_WEBHOOK_URL
-        value: '{{workflow.parameters.webhook_url}}'
-      - name: HORIZON_PARAM_TEXT
-        value: '{{workflow.parameters.text}}'
+      - *id001
+      - *id002
+      - *id003
       - name: HORIZON_URL
         valueFrom:
           secretKeyRef:

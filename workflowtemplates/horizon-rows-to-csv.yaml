@@ -26,6 +26,14 @@ spec:
     emptyDir: {}
   templates:
   - name: main
+    dag:
+      tasks:
+      - name: validate-params
+        template: validate-params
+      - name: run-task
+        template: run-task
+        depends: validate-params
+  - name: validate-params
     initContainers:
     - name: fetch-horizon-workflows
       image: docker.io/alpine/git:2.45.2
@@ -43,7 +51,47 @@ spec:
       - name: work
         mountPath: /work
     container:
-      name: main
+      name: validate-params
+      image: docker.io/library/python:3.12-slim
+      imagePullPolicy: IfNotPresent
+      command:
+      - sh
+      - -c
+      args:
+      - 'set -eu
+
+        exec python /work/repo/runner/run_task.py --task ''rows_to_csv'' --validate-only
+
+        '
+      env:
+      - &id001
+        name: HORIZON_TASK
+        value: rows_to_csv
+      - &id002
+        name: HORIZON_PARAM_ROWS
+        value: '{{workflow.parameters.rows}}'
+      volumeMounts:
+      - name: work
+        mountPath: /work
+  - name: run-task
+    initContainers:
+    - name: fetch-horizon-workflows
+      image: docker.io/alpine/git:2.45.2
+      imagePullPolicy: IfNotPresent
+      command:
+      - sh
+      - -c
+      args:
+      - 'set -eu
+
+        git clone --depth 1 --branch main https://github.com/mehrabix/argo-horizon-workflows.git /work/repo
+
+        '
+      volumeMounts:
+      - name: work
+        mountPath: /work
+    container:
+      name: run-task
       image: docker.io/library/python:3.12-slim
       imagePullPolicy: IfNotPresent
       command:
@@ -58,10 +106,8 @@ spec:
 
         '
       env:
-      - name: HORIZON_TASK
-        value: rows_to_csv
-      - name: HORIZON_PARAM_ROWS
-        value: '{{workflow.parameters.rows}}'
+      - *id001
+      - *id002
       - name: HORIZON_URL
         valueFrom:
           secretKeyRef:

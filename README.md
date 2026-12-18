@@ -36,8 +36,20 @@ or in GitHub's web UI.
 - Template name: `horizon-<task>` (for example `horizon-rows-to-csv`).
 - Labels: `app.kubernetes.io/part-of=horizon`, `horizon.vmware/task=<task>`,
   `app.kubernetes.io/managed-by=horizon-git-sync`.
-- Each template is a single-step workflow, uses ServiceAccount `argo-workflow`,
-  and exposes each non-credential script argument as an Argo parameter.
+- Each template is a multi-step DAG, uses ServiceAccount `argo-workflow`,
+  and exposes each non-credential script argument as an Argo parameter:
+  - `validate-params` — clones the repository and validates/converts the
+    supplied parameters via `runner/run_task.py --validate-only`.
+  - `check-credentials` — for Horizon REST tasks only, verifies that
+    `HORIZON_URL`, `HORIZON_USERNAME`, and `HORIZON_PASSWORD` are populated
+    from Secret `argo/horizon-credentials`. It runs in parallel with
+    `validate-params` and fails fast with a clear message if the Secret is
+    missing.
+  - `run-task` — executes the selected Horizon task. It depends on
+    `validate-params` and, for Horizon REST tasks, also on
+    `check-credentials`.
+  - Pure helpers (`rows_to_csv`, `post_to_webhook`) have the two-step DAG
+    `validate-params -> run-task` and do not require Horizon credentials.
 - Required parameters have no default. Optional parameters keep the script
   default; boolean parameters use a `true`/`false` dropdown.
 - Horizon REST tasks read credentials from the Kubernetes Secret
@@ -72,13 +84,14 @@ The deployment repository `mehrabix/argo-workflows-keycloak-totp` runs a
   `workflowtemplates/`, then prunes any `horizon-git-sync`-managed template
   whose file was removed from the repository.
 
-Every workflow pod's init container also clones the latest `main` branch to
-run `runner/run_task.py` and import the plain Python package under
-`horizon_tasks/`, so changes to the runner, schema, or task `.py` files are
-picked up on the next workflow run.
-The init container uses `docker.io/alpine/git:2.45.2`; the main container uses
-`docker.io/library/python:3.12-slim` and installs `requests` before running the
-selected task.
+Every workflow's `validate-params` and `run-task` pods clone the latest `main`
+branch in init containers to run `runner/run_task.py` and import the plain
+Python package under `horizon_tasks/`, so changes to the runner, schema, or
+task `.py` files are picked up on the next workflow run. The init containers
+use `docker.io/alpine/git:2.45.2`; the task containers use
+`docker.io/library/python:3.12-slim` (`run-task` installs `requests` first).
+The lightweight `check-credentials` step uses the same Python image without
+cloning the repository or installing packages.
 
 ## Running a workflow
 
