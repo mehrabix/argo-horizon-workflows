@@ -6,8 +6,10 @@ parameter form generated from the task's `main()` signature.
 
 This repository is separate from
 [`argo-workflows-keycloak-totp`](https://github.com/mehrabix/argo-workflows-keycloak-totp)
-(Argo Workflows + Keycloak OIDC SSO + mandatory TOTP) and from the Airflow
-repositories.
+(Argo Workflows + Keycloak OIDC SSO + mandatory TOTP), from
+[`airflow-horizon`](https://github.com/mehrabix/airflow-horizon) and
+[`airflow-totp-k8s`](https://github.com/mehrabix/airflow-totp-k8s) (the Airflow
+equivalent workflows), and from `airflow-totp`.
 
 ## Repository layout
 
@@ -65,6 +67,9 @@ The deployment repository `mehrabix/argo-workflows-keycloak-totp` runs a
 Every workflow pod's init container also clones the latest `main` branch to
 run `runner/run_task.py` and load `lib/horizon_tasks.zip`, so changes to the
 runner, schema, or helper package are picked up on the next workflow run.
+The init container uses `docker.io/alpine/git:2.45.2`; the main container uses
+`docker.io/library/python:3.12-slim` and installs `requests` before running the
+selected task.
 
 ## Running a workflow
 
